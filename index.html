@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sea Sign-Up — Legendary UI</title>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Top-level background layers (real photo applied via CSS) -->
+  <div id="bg-root" class="bg-root" aria-hidden="true">
+    <!-- Subtle mist / particles canvas -->
+    <canvas id="particles" class="particles"></canvas>
+    <!-- sheen overlay -->
+    <div class="light-sheen" aria-hidden="true"></div>
+  </div>
+
+  <main class="wrap" role="main">
+    <!-- Header with glass-text using SVG pattern waves (wave-in-text effect) -->
+    <header class="hero" aria-hidden="false">
+      <svg class="hero-title" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="titleDesc">
+        <defs>
+          <linearGradient id="aqGrad" x1="0" x2="1">
+            <stop offset="0" stop-color="#b9f7f8"/>
+            <stop offset="1" stop-color="#29c1c6"/>
+          </linearGradient>
+
+          <pattern id="waveFill" x="0" y="0" width="1200" height="150" patternUnits="userSpaceOnUse">
+            <g class="pattern-waves">
+              <rect x="0" y="0" width="1200" height="150" fill="url(#aqGrad)"></rect>
+              <g fill="#ffffff" opacity="0.12">
+                <path d="M0,100 C150,40 320,140 520,100 C740,60 920,140 1200,100 L1200,150 L0,150 Z"></path>
+                <path d="M0,120 C140,60 300,120 500,95 C700,70 940,120 1200,85 L1200,150 L0,150 Z"></path>
+              </g>
+            </g>
+          </pattern>
+
+          <linearGradient id="glassStroke" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="rgba(255,255,255,0.8)"/>
+            <stop offset="1" stop-color="rgba(255,255,255,0.12)"/>
+          </linearGradient>
+        </defs>
+
+        <title id="titleDesc">Sea Sign Up</title>
+
+        <text x="50%" y="58" dominant-baseline="middle" text-anchor="middle"
+              font-family="Poppins,system-ui" font-weight="700" font-size="44"
+              fill="url(#waveFill)" class="hero-text">
+          ESEY GERMAY
+        </text>
+
+        <text x="50%" y="58" dominant-baseline="middle" text-anchor="middle"
+              font-family="Poppins,system-ui" font-weight="700" font-size="44"
+              fill="none" stroke="url(#glassStroke)" stroke-width="1.2" paint-order="stroke" class="hero-stroke">
+          ESEY GERMAY
+        </text>
+
+        <text x="50%" y="102" dominant-baseline="middle" text-anchor="middle"
+              font-family="Poppins,system-ui" font-weight="400" font-size="12" fill="#dffafc" opacity="0.95">
+          The Sea Experience — Signup demo (client only)
+        </text>
+      </svg>
+    </header>
+
+    <!-- Card -->
+    <div class="card" role="application" aria-label="Signup wizard">
+      <div class="card-inner">
+        <aside class="sidebar" aria-hidden="false">
+          <div class="progress" aria-hidden="true">
+            <div class="steps" role="list">
+              <div role="listitem" class="step-ind" id="ind-1">1</div>
+              <div role="listitem" class="step-ind" id="ind-2">2</div>
+              <div role="listitem" class="step-ind" id="ind-3">3</div>
+            </div>
+          </div>
+          <div class="meta">
+            <div class="step-label">Step <span id="cur-step-label">1</span> of 3</div>
+            <div class="muted small">Account → Profile → Review</div>
+          </div>
+        </aside>
+
+        <main class="main" id="main">
+          <form id="wizard" novalidate autocomplete="off">
+            <!-- Step 1 -->
+            <section data-step="1" class="step" aria-labelledby="s1_title" aria-hidden="false">
+              <h3 id="s1_title">Account</h3>
+
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" inputmode="email" required aria-required="true" autocomplete="email" />
+                <div id="email-error" class="error" aria-live="polite"></div>
+              </div>
+
+              <div class="field">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" required aria-required="true" autocomplete="new-password" />
+                <div class="pw-meter" aria-hidden="true"><i id="pw-bar"></i></div>
+                <div id="pw-msg" class="muted small" aria-live="polite"></div>
+                <div id="pw-error" class="error" aria-live="polite"></div>
+              </div>
+
+              <div class="field">
+                <label for="confirm">Confirm Password</label>
+                <input id="confirm" name="confirm" type="password" required aria-required="true" autocomplete="new-password" />
+                <div id="confirm-error" class="error" aria-live="polite"></div>
+              </div>
+            </section>
+
+            <!-- Step 2 -->
+            <section data-step="2" class="step" style="display:none" aria-labelledby="s2_title" aria-hidden="true">
+              <h3 id="s2_title">Profile</h3>
+
+              <div class="field">
+                <label for="fullname">Full name</label>
+                <input id="fullname" name="fullname" type="text" required aria-required="true" />
+                <div id="fullname-error" class="error" aria-live="polite"></div>
+              </div>
+
+              <div class="row">
+                <div class="field col">
+                  <label for="country">Country</label>
+                  <select id="country" name="country" aria-label="country">
+                    <!-- Full country list grouped by continent -->
+                    <!-- Africa -->
+                    <optgroup label="Africa">
+                      <option>Algeria</option><option>Angola</option><option>Benin</option><option>Botswana</option>
+                      <option>Burkina Faso</option><option>Burundi</option><option>Cabo Verde</option><option>Cameroon</option>
+                      <option>Central African Republic</option><option>Chad</option><option>Comoros</option><option>Congo (Brazzaville)</option>
+                      <option>Congo (Kinshasa)</option><option>Côte d'Ivoire</option><option>Djibouti</option><option>Egypt</option>
+                      <option>Equatorial Guinea</option><option>Eritrea</option><option>Eswatini</option><option>Ethiopia</option>
+                      <option>Gabon</option><option>Gambia</option><option>Ghana</option><option>Guinea</option>
+                      <option>Guinea-Bissau</option><option>Kenya</option><option>Lesotho</option><option>Liberia</option>
+                      <option>Libya</option><option>Madagascar</option><option>Malawi</option><option>Mali</option>
+                      <option>Mauritania</option><option>Mauritius</option><option>Morocco</option><option>Mozambique</option>
+                      <option>Namibia</option><option>Niger</option><option>Nigeria</option><option>Rwanda</option>
+                      <option>Sao Tome & Principe</option><option>Senegal</option><option>Seychelles</option><option>Sierra Leone</option>
+                      <option>Somalia</option><option>South Africa</option><option>South Sudan</option><option>Sudan</option>
+                      <option>Tanzania</option><option>Togo</option><option>Tunisia</option><option>Uganda</option>
+                      <option>Zambia</option><option>Zimbabwe</option>
+                    </optgroup>
+
+                    <!-- Europe -->
+                    <optgroup label="Europe">
+                      <option>Albania</option><option>Andorra</option><option>Armenia</option><option>Austria</option>
+                      <option>Azerbaijan</option><option>Belarus</option><option>Belgium</option><option>Bosnia & Herzegovina</option>
+                      <option>Bulgaria</option><option>Croatia</option><option>Cyprus</option><option>Czech Republic</option>
+                      <option>Denmark</option><option>Estonia</option><option>Finland</option><option>France</option>
+                      <option>Georgia</option><option>Germany</option><option>Greece</option><option>Hungary</option>
+                      <option>Iceland</option><option>Ireland</option><option>Italy</option><option>Kosovo</option>
+                      <option>Latvia</option><option>Liechtenstein</option><option>Lithuania</option><option>Luxembourg</option>
+                      <option>Malta</option><option>Moldova</option><option>Monaco</option><option>Montenegro</option>
+                      <option>Netherlands</option><option>North Macedonia</option><option>Norway</option><option>Poland</option>
+                      <option>Portugal</option><option>Romania</option><option>Russia</option><option>San Marino</option>
+                      <option>Serbia</option><option>Slovakia</option><option>Slovenia</option><option>Spain</option>
+                      <option>Sweden</option><option>Switzerland</option><option>Turkey</option><option>Ukraine</option>
+                      <option>United Kingdom</option><option>Vatican City</option>
+                    </optgroup>
+
+                    <!-- Asia -->
+                    <optgroup label="Asia">
+                      <option>Afghanistan</option><option>Bahrain</option><option>Bangladesh</option><option>Bhutan</option>
+                      <option>Brunei</option><option>Cambodia</option><option>China</option><option>India</option>
+                      <option>Indonesia</option><option>Iran</option><option>Iraq</option><option>Israel</option>
+                      <option>Japan</option><option>Jordan</option><option>Kazakhstan</option><option>Kuwait</option>
+                      <option>Kyrgyzstan</option><option>Laos</option><option>Lebanon</option><option>Malaysia</option>
+                      <option>Maldives</option><option>Mongolia</option><option>Myanmar</option><option>Nepal</option>
+                      <option>North Korea</option><option>Oman</option><option>Pakistan</option><option>Philippines</option>
+                      <option>Qatar</option><option>Saudi Arabia</option><option>Singapore</option><option>South Korea</option>
+                      <option>Sri Lanka</option><option>Syria</option><option>Tajikistan</option><option>Thailand</option>
+                      <option>Timor-Leste</option><option>Turkmenistan</option><option>United Arab Emirates</option><option>Uzbekistan</option>
+                      <option>Vietnam</option><option>Yemen</option>
+                    </optgroup>
+
+                    <!-- North America -->
+                    <optgroup label="North America">
+                      <option>Antigua and Barbuda</option><option>Bahamas</option><option>Barbados</option><option>Belize</option>
+                      <option>Canada</option><option>Costa Rica</option><option>Cuba</option><option>Dominica</option>
+                      <option>Dominican Republic</option><option>El Salvador</option><option>Guatemala</option><option>Haiti</option>
+                      <option>Honduras</option><option>Jamaica</option><option>Mexico</option><option>Nicaragua</option>
+                      <option>Panama</option><option>Saint Kitts and Nevis</option><option>Saint Lucia</option>
+                      <option>Saint Vincent and the Grenadines</option><option>Trinidad and Tobago</option><option>United States</option>
+                    </optgroup>
+
+                    <!-- South America -->
+                    <optgroup label="South America">
+                      <option>Argentina</option><option>Bolivia</option><option>Brazil</option><option>Chile</option>
+                      <option>Colombia</option><option>Ecuador</option><option>Guyana</option><option>Paraguay</option>
+                      <option>Peru</option><option>Suriname</option><option>Uruguay</option><option>Venezuela</option>
+                    </optgroup>
+
+                    <!-- Oceania / Australia -->
+                    <optgroup label="Oceania / Australia">
+                      <option>Australia</option><option>Fiji</option><option>Kiribati</option><option>Marshall Islands</option>
+                      <option>Micronesia</option><option>Nauru</option><option>New Zealand</option><option>Palau</option>
+                      <option>Papua New Guinea</option><option>Samoa</option><option>Solomon Islands</option><option>Tonga</option>
+                      <option>Tuvalu</option><option>Vanuatu</option>
+                    </optgroup>
+
+                    <!-- Antarctica -->
+                    <optgroup label="Antarctica">
+                      <option>Antarctica</option>
+                    </optgroup>
+                  </select>
+                </div>
+
+                <div class="field col">
+                  <label for="phone">Phone</label>
+                  <input id="phone" name="phone" type="tel" inputmode="tel" required aria-required="true" placeholder="123-456-7890" />
+                  <div id="phone-error" class="error" aria-live="polite"></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Step 3 -->
+            <section data-step="3" class="step" style="display:none" aria-labelledby="s3_title" aria-hidden="true">
+              <h3 id="s3_title">Review</h3>
+              <div class="muted">Read-only overview. Click Edit to jump to a step and change values.</div>
+
+              <div class="review-row">
+                <div>
+                  <div class="review-key">Email</div>
+                  <div id="rev-email" class="review-val"></div>
+                </div>
+                <div><button type="button" class="edit-btn" data-edit-step="1">Edit</button></div>
+              </div>
+
+              <div class="review-row">
+                <div>
+                  <div class="review-key">Full name</div>
+                  <div id="rev-name" class="review-val"></div>
+                </div>
+                <div><button type="button" class="edit-btn" data-edit-step="2">Edit</button></div>
+              </div>
+
+              <div class="review-row">
+                <div>
+                  <div class="review-key">Country & Phone</div>
+                  <div id="rev-phone" class="review-val"></div>
+                </div>
+                <div></div>
+              </div>
+
+              <div class="muted small" style="margin-top:8px">Password strength must be at least <strong>medium</strong> to finish.</div>
+            </section>
+          </form>
+
+          <div class="controls" role="group" aria-label="Form controls">
+            <div>
+              <button id="resetBtn" class="btn secondary small" type="button">Reset</button>
+              <button id="exportBtn" class="btn tiny" type="button" title="Download saved data">⬇️</button>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button id="backBtn" type="button" class="btn secondary small">Back</button>
+              <button id="nextBtn" type="button" class="btn small">Next</button>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
